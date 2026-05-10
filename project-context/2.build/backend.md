@@ -23,10 +23,23 @@
 - Persistence decision recorded: PostgreSQL with SQLAlchemy and Alembic.
 - Knowledge base MVP decision recorded: local Markdown files.
 - API behavior decision recorded: synchronous request-response.
+- Scaffolded `backend/app` as the FastAPI backend package.
+- Added `GET /health` and `POST /api/messages` entrypoints.
+- Implemented `CustomerSupportCrew` as the backend facade for the CrewAI Application Crew.
+- Added CrewAI agent factories for Support Agent, Knowledge Base Agent, and Escalation Agent.
+- Configured Support Agent as the hierarchical manager/coordinator and the Knowledge Base/Escalation agents as specialist workers, matching CrewAI's custom manager-agent rule.
+- Added CrewAI task configuration for Analyze Customer Inquiry, Search Knowledge Base, Formulate Response, and Escalate If Needed.
+- Added structured Pydantic schemas for crew input, task outputs, crew result, knowledge sources, and escalation packets.
+- Added `MarkdownKnowledgeBaseSearchTool` for approved local Markdown retrieval.
+- Added an MVP local Markdown corpus under `backend/app/knowledge_base/`.
+- Added deterministic unit tests for crew construction, crew input mapping, and Markdown search.
+- Documented runtime environment variables in `backend/README.md`.
 
 ## Verification
 
-- Pending until backend scaffold exists.
+- `PYTHONPATH=backend python3 -m unittest discover -s backend/tests`
+- `PYTHONPATH=backend python3 -m py_compile $(find backend/app -name '*.py' -print)`
+- Imported the FastAPI app and confirmed `/health` and `/api/messages` routes.
 
 ## Decisions
 
@@ -38,16 +51,29 @@
 - Use `POST /api/messages` as the initial frontend integration endpoint.
 - Use local Markdown files as the MVP knowledge base corpus.
 - Use synchronous request-response for the MVP.
+- Keep Application Crew invocation behind the FastAPI boundary.
+- Use a custom Support Agent manager for CrewAI hierarchical orchestration. CrewAI does not allow the custom manager agent to also appear in the worker `agents` list, so the worker list contains Knowledge Base Agent and Escalation Agent while Support Agent manages the crew and owns support tasks.
+- Make `CUSTOMER_SUPPORT_CREW_MODEL` optional at construction time so deterministic tests can build the crew without calling a model provider. Runtime crew execution still requires a configured provider/model environment.
+- Keep the Markdown knowledge tool intentionally local and source-limited for MVP groundedness.
 
 ## Handoff Notes
 
-- When backend implementation begins, scaffold a backend package with FastAPI app entrypoint, Pydantic schemas, SQLAlchemy models, Alembic migrations, CrewAI orchestration, and a local Markdown knowledge base directory.
+- Backend package entrypoint: `backend/app/main.py`.
+- Crew facade: `backend/app/crew/orchestration.py`.
+- Agent factories: `backend/app/crew/agents.py`.
+- Task configuration: `backend/app/crew/tasks.py`.
+- Markdown search tool: `backend/app/crew/tools.py`.
+- Runtime config: `backend/app/config.py`.
+- API schemas: `backend/app/schemas.py`.
+- Tests: `backend/tests/test_application_crew.py`.
+- Run the API locally with `PYTHONPATH=backend uvicorn app.main:app --reload`.
 - Persist conversations, messages, crew responses, knowledge references used, and escalation packets.
 
 ## Known Gaps
 
-- Backend package has not been scaffolded yet.
 - Initial database schema has not been designed yet.
 - Alembic has not been initialized yet.
-- Local Markdown knowledge base structure has not been defined yet.
 - Escalation confidence thresholds are still open.
+- `POST /api/messages` invokes the crew but does not yet persist conversation state.
+- Crew kickoff requires runtime model/provider credentials; tests intentionally avoid LLM calls.
+- Crew result parsing accepts structured JSON when returned and falls back to raw text otherwise; stricter guardrails should be added during API hardening.

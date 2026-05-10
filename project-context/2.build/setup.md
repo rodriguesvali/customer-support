@@ -22,6 +22,7 @@
 - Made backend bootstrap conditional so container creation does not fail before `backend/` exists.
 - Made root `npm install` conditional so it only runs after a `package.json` exists.
 - Restored Angular development port `4200` and labeled it for the Angular PrimeNG frontend.
+- Confirmed bootstrap Python dependencies align with the approved backend stack: FastAPI, CrewAI, PostgreSQL driver, SQLAlchemy, Alembic, and Uvicorn.
 
 ## Verification
 
@@ -37,8 +38,9 @@
 - Use Angular with PrimeNG for the frontend.
 - Install Angular CLI globally in the dev container.
 - Install PrimeNG MCP support in the dev container for PrimeNG-oriented implementation assistance.
-- Keep PostgreSQL available for local development, while final persistence decisions remain open.
-- Keep bootstrap Python dependencies for API/Crew experimentation, but do not require an application package to exist yet.
+- Use FastAPI with CrewAI for the backend.
+- Use PostgreSQL with SQLAlchemy and Alembic for persistence and database versioning.
+- Keep bootstrap Python dependencies for the approved API/Crew stack, but do not require an application package to exist yet.
 
 ## Handoff Notes
 

@@ -9,6 +9,11 @@
 - Initial orchestration pattern: Crew with Sequential + Hierarchical coordination.
 - Initial frontend integration: frontend sends a customer message via API, the Application Crew processes it, and the response returns to the frontend for display.
 - Frontend stack: Angular with PrimeNG.
+- Backend stack: FastAPI with CrewAI.
+- Persistence: PostgreSQL with SQLAlchemy and Alembic migrations.
+- Initial API endpoint: `POST /api/messages`.
+- MVP knowledge base: local Markdown files.
+- MVP response behavior: synchronous request-response.
 
 ## Key Decisions
 
@@ -17,6 +22,11 @@
 - Use en-US for all generated project artifacts, prompts, handoffs, and documentation unless explicitly changed.
 - Use an API boundary between the frontend and Application Crew.
 - Use Angular with PrimeNG for the frontend.
+- Use FastAPI for the backend API.
+- Use CrewAI for the Application Crew runtime.
+- Use PostgreSQL, SQLAlchemy, and Alembic for persistence and database versioning.
+- Use local Markdown files for the MVP knowledge base.
+- Use synchronous request-response for the MVP API interaction.
 - Use Support Agent as the product workflow coordinator.
 - Use Knowledge Base Agent as conditional parallel support when documentation lookup is needed.
 - Use Escalation Agent for low-confidence, high-risk, unresolved, or human-review cases.
@@ -24,12 +34,16 @@
 ## Constraints
 
 - Frontend stack is selected as Angular with PrimeNG.
-- Backend API framework, Application Crew runtime, storage model, and deployment target are still open.
+- Backend stack is selected as FastAPI with CrewAI.
+- Persistence is selected as PostgreSQL with SQLAlchemy and Alembic.
+- Deployment target is still open.
 
 ## Acceptance Criteria
 
 - Bootstrap creates the AAMAD orchestration files, persona contracts, templates, checklist, and project context structure.
 - Frontend stack decision is documented as Angular with PrimeNG.
+- Backend stack decision is documented as FastAPI with CrewAI.
+- Persistence and database versioning decisions are documented.
 - Step 1 defines product-level agents with responsibilities, inputs, outputs, and routing rules.
 - Step 2 defines product tasks with owners, inputs, outputs, and completion criteria.
 - Step 3 defines Crew with Sequential + Hierarchical orchestration, including coordinator, parallel support, and escalation intervention roles.
@@ -37,16 +51,12 @@
 
 ## Open Questions
 
-- Which backend API framework should be used when Build begins?
-- Which Application Crew runtime should be used when Build begins?
 - What deployment target, if any, should the example assume?
 - Which customer channel should be modeled first?
-- What knowledge base source should be assumed?
 - What escalation triggers should be mandatory?
 - What confidence threshold should trigger escalation instead of direct response?
 - What fields must be included in the escalation packet?
 - What event or state model should represent sequential and parallel orchestration steps?
-- Should responses stream to the frontend or return after full crew processing completes?
 
 ## Handoff Notes
 

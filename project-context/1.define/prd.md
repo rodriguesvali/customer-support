@@ -21,22 +21,33 @@ Customer support teams need a structured first-response workflow that can answer
 - Define the initial task workflow in `project-context/1.define/tasks.md`.
 - Define the initial orchestration pattern in `project-context/1.define/orchestration.md`.
 - Define the initial frontend integration flow in `project-context/1.define/frontend-integration.md`.
+- Define the backend architecture in `project-context/1.define/backend-architecture.md`.
 - Use Angular with PrimeNG for the frontend user interface.
+- Use FastAPI with CrewAI for the backend Application Crew API.
+- Persist MVP conversation and escalation data in PostgreSQL with SQLAlchemy and Alembic.
 - Use the agent definitions as the basis for future workflow, architecture, and implementation work.
 
 ## Non-Goals
 
-- Selecting the final backend API framework or Application Crew runtime.
 - Implementing runtime agent behavior.
-- Connecting to a real knowledge base or ticketing system.
+- Connecting to an external knowledge base or ticketing system.
 - Automating final resolution for escalated cases without human review.
+- Streaming frontend responses.
 
 ## Functional Requirements
 
 - The frontend must be implemented with Angular and PrimeNG.
 - The frontend must send customer messages to the application through an API.
+- The backend API must be implemented with FastAPI.
+- The Application Crew must be implemented with CrewAI.
+- The initial message endpoint must be `POST /api/messages`.
 - The API must invoke the Application Crew to process each message.
 - The API must return the Application Crew response to the frontend for display.
+- The API must use synchronous request-response behavior for the MVP.
+- The backend must persist conversations, messages, crew responses, knowledge references used, and escalation packets.
+- The backend must use PostgreSQL for persistence.
+- Database schema changes must be versioned with Alembic migrations.
+- The MVP Knowledge Base Agent must use approved local Markdown files as its knowledge source.
 - The system must use the Support Agent as the default entry point for customer inquiries.
 - The system must use a Crew with Sequential + Hierarchical orchestration pattern.
 - The Support Agent must act as coordinator for the customer inquiry workflow.
@@ -54,6 +65,10 @@ Customer support teams need a structured first-response workflow that can answer
 ## Acceptance Criteria
 
 - The frontend stack decision is documented as Angular with PrimeNG.
+- The backend stack decision is documented as FastAPI with CrewAI.
+- PostgreSQL persistence with SQLAlchemy and Alembic is documented.
+- The MVP knowledge base source is documented as local Markdown files.
+- The MVP response model is documented as synchronous request-response.
 - The three requested product agents are documented with responsibilities, inputs, and outputs.
 - The four requested tasks are documented with owners, inputs, outputs, and completion criteria.
 - The selected Crew with Sequential + Hierarchical orchestration pattern is documented.
@@ -82,15 +97,15 @@ Customer support teams need a structured first-response workflow that can answer
 - User-provided Step 3 orchestration pattern.
 - User-provided Step 4 frontend integration flow.
 - User-provided frontend stack decision: PrimeNG.
+- User-approved backend decisions: FastAPI, CrewAI, PostgreSQL, SQLAlchemy, Alembic, `POST /api/messages`, local Markdown knowledge base, synchronous request-response.
 
 ## Assumptions
 
 - CustomerSupport will model a multi-agent customer support workflow.
 - Escalations are prepared by an agent but reviewed by a human.
+- FastAPI OpenAPI output will support frontend/API alignment.
 
 ## Open Questions
 
 - Which customer channel should be modeled first?
-- What knowledge base source should be assumed?
 - What escalation triggers should be mandatory?
-- Should the frontend receive responses only after full processing, or should it support streaming updates?

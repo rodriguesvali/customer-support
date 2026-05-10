@@ -34,6 +34,7 @@ Define the initial frontend-to-Application-Crew integration for the CustomerSupp
 - Validate the request shape.
 - Attach or create conversation context.
 - Invoke the Application Crew.
+- Persist the customer message, crew result, knowledge references, and escalation packet when applicable.
 - Return a display-ready response and metadata to the frontend.
 - Return clear errors when processing fails.
 
@@ -47,6 +48,8 @@ Define the initial frontend-to-Application-Crew integration for the CustomerSupp
 - Return a response object that the frontend can display.
 
 ## Initial API Contract
+
+Endpoint: `POST /api/messages`
 
 ### Request
 
@@ -95,20 +98,20 @@ Define the initial frontend-to-Application-Crew integration for the CustomerSupp
 
 - User-provided Step 4 frontend integration flow.
 - User-provided frontend stack decision: PrimeNG.
+- User-approved backend decisions: FastAPI, CrewAI, PostgreSQL, SQLAlchemy, Alembic, `POST /api/messages`, local Markdown knowledge base, synchronous request-response.
 - `project-context/1.define/orchestration.md`.
 - `project-context/1.define/tasks.md`.
+- `project-context/1.define/backend-architecture.md`.
 
 ## Assumptions
 
 - The frontend talks to a backend API rather than invoking the Application Crew directly.
-- The backend API owns Application Crew execution.
+- FastAPI owns Application Crew execution through CrewAI.
 - PrimeNG implies an Angular frontend for this project.
-- The API contract may change once the application stack and runtime are selected.
+- The MVP API returns responses synchronously after crew processing completes.
 
 ## Open Questions
 
-- What backend API framework should be used?
-- Should responses stream to the frontend or return after full crew processing completes?
 - Should source references be visible to customers, support agents, or both?
 
 ## Verification

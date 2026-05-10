@@ -17,6 +17,5 @@ Do not commit model provider API keys or secret values.
 
 ```bash
 PYTHONPATH=backend python3 -m unittest discover -s backend/tests
-PYTHONPATH=backend uvicorn app.main:app --reload
+PYTHONPATH=backend uvicorn app.main:app --reload --port 8001
 ```
-

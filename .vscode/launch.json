@@ -5,20 +5,19 @@
       "name": "Backend: FastAPI",
       "type": "debugpy",
       "request": "launch",
-      "python": "${workspaceFolder}/backend/.venv/bin/python",
-      "program": "${workspaceFolder}/backend/.venv/bin/uvicorn",
+      "module": "uvicorn",
       "args": [
-        "themis_hr_api.main:app",
+        "app.main:app",
         "--reload",
         "--host",
         "0.0.0.0",
         "--port",
-        "8000"
+        "8001"
       ],
-      "cwd": "${workspaceFolder}/backend",
+      "cwd": "${workspaceFolder}",
       "envFile": "${workspaceFolder}/.env",
       "env": {
-        "PYTHONPATH": "${workspaceFolder}/backend/src",
+        "PYTHONPATH": "${workspaceFolder}/backend",
         "AAMAD_ADAPTER": "crewai"
       },
       "console": "integratedTerminal",
@@ -30,8 +29,17 @@
       "name": "Frontend: Angular",
       "type": "node-terminal",
       "request": "launch",
-      "command": "cd ${workspaceFolder}/frontend && npm start",
+      "command": "npm start -- --host 0.0.0.0",
       "cwd": "${workspaceFolder}/frontend"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack: Backend + Frontend",
+      "configurations": [
+        "Backend: FastAPI",
+        "Frontend: Angular"
+      ]
     }
   ]
 }

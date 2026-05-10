@@ -18,7 +18,7 @@
 - Added PrimeNG, PrimeIcons, Angular CDK, and PrimeUI theme dependencies.
 - Configured PrimeNG with the Aura theme in `src/app/app.config.ts`.
 - Added an Angular API service for `POST /api/messages` in `src/app/support-api.ts`.
-- Added a development proxy from `/api` and `/health` to `http://localhost:8000`.
+- Added a development proxy from `/api` and `/health` to `http://localhost:8001`.
 - Replaced the Angular starter page with a customer support conversation console.
 - Added local conversation state, customer message composer, reset action, loading state, error state, status tags, source display, confidence/priority display, and escalation notices.
 - Added customer context input for optional Customer ID.
@@ -47,7 +47,7 @@
 - API client and response types: `frontend/src/app/support-api.ts`.
 - Local proxy: `frontend/proxy.conf.json`.
 - Run locally with `cd frontend && npm start`.
-- The backend should be running on port `8000` for successful crew responses.
+- The backend should be running on port `8001` for successful crew responses.
 
 ## Known Gaps
 

@@ -122,7 +122,7 @@ export class App {
       .subscribe({
         next: (response) => this.handleCrewResponse(response),
         error: () => {
-          this.errorMessage.set('The Application Crew API is unavailable. Confirm the backend is running on port 8000.');
+          this.errorMessage.set('The Application Crew API is unavailable. Confirm the backend is running on port 8001.');
           this.appendMessage({
             id: crypto.randomUUID(),
             sender: 'crew',

@@ -10,9 +10,11 @@ At the conceptual level, CustomerSupport uses a Crew with Sequential + Hierarchi
 
 Frontend integration follows a simple request-response path: the frontend sends a customer message to an API, the API invokes the Application Crew, and the API returns the processed response to the frontend for display.
 
+The frontend stack is Angular with PrimeNG. PrimeNG should provide the main UI components for the customer support conversation experience.
+
 ## Components
 
-- Frontend: captures customer messages, submits them via API, and displays responses.
+- Angular PrimeNG Frontend: captures customer messages, submits them via API, and displays responses using PrimeNG UI components.
 - Backend API: validates requests, manages conversation context, invokes the Application Crew, and returns responses.
 - Application Crew: product agent runtime boundary that coordinates Support Agent, Knowledge Base Agent, and Escalation Agent.
 - Support Agent: coordinator, initial intake, classification, first response, and routing.
@@ -62,7 +64,8 @@ Frontend integration follows a simple request-response path: the frontend sends 
 - Treat the Step 2 task list as the initial conceptual workflow for the product.
 - Use Crew with Sequential + Hierarchical orchestration for the initial product workflow.
 - Use an API boundary between the frontend and the Application Crew.
-- Keep implementation architecture undecided until the Define phase clarifies channels, storage, and runtime constraints.
+- Use Angular with PrimeNG for the frontend.
+- Keep backend API framework, Application Crew runtime, storage, and deployment decisions open until the Define phase clarifies constraints.
 
 ## Risks
 
@@ -86,12 +89,14 @@ Frontend integration follows a simple request-response path: the frontend sends 
 - User-provided Step 2 task list.
 - User-provided Step 3 orchestration pattern.
 - User-provided Step 4 frontend integration flow.
+- User-provided frontend stack decision: PrimeNG.
 
 ## Assumptions
 
 - The initial system can be described as a conceptual multi-agent workflow before a specific runtime is selected.
 - "Crew" describes the product orchestration pattern and does not require selecting a runtime library yet.
 - The frontend invokes the Application Crew through a backend API rather than directly.
+- PrimeNG implies Angular as the frontend framework for this project.
 - Human review remains required for escalated cases.
 
 ## Open Questions

@@ -4,6 +4,12 @@
 
 Define the initial frontend-to-Application-Crew integration for the CustomerSupport example.
 
+## Frontend Stack Decision
+
+- Use Angular for the frontend application.
+- Use PrimeNG as the primary UI component library.
+- Use the Angular development server on port `4200` during local development.
+
 ## Integration Flow
 
 1. The frontend captures a customer message.
@@ -20,6 +26,7 @@ Define the initial frontend-to-Application-Crew integration for the CustomerSupp
 - Show loading, success, and error states.
 - Display the returned response.
 - Preserve enough local UI state to show the conversation flow.
+- Use PrimeNG components for the customer support conversation interface.
 
 ## API Responsibilities
 
@@ -87,6 +94,7 @@ Define the initial frontend-to-Application-Crew integration for the CustomerSupp
 ## Sources
 
 - User-provided Step 4 frontend integration flow.
+- User-provided frontend stack decision: PrimeNG.
 - `project-context/1.define/orchestration.md`.
 - `project-context/1.define/tasks.md`.
 
@@ -94,11 +102,11 @@ Define the initial frontend-to-Application-Crew integration for the CustomerSupp
 
 - The frontend talks to a backend API rather than invoking the Application Crew directly.
 - The backend API owns Application Crew execution.
+- PrimeNG implies an Angular frontend for this project.
 - The API contract may change once the application stack and runtime are selected.
 
 ## Open Questions
 
-- What frontend framework should be used?
 - What backend API framework should be used?
 - Should responses stream to the frontend or return after full crew processing completes?
 - Should source references be visible to customers, support agents, or both?

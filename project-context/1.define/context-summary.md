@@ -8,6 +8,7 @@
 - Initial product tasks: Analyze Customer Inquiry, Search Knowledge Base, Formulate Response, and Escalate If Needed.
 - Initial orchestration pattern: Crew with Sequential + Hierarchical coordination.
 - Initial frontend integration: frontend sends a customer message via API, the Application Crew processes it, and the response returns to the frontend for display.
+- Frontend stack: Angular with PrimeNG.
 
 ## Key Decisions
 
@@ -15,17 +16,20 @@
 - Use Codex-native orchestration in `.codex/aamad/`.
 - Use en-US for all generated project artifacts, prompts, handoffs, and documentation unless explicitly changed.
 - Use an API boundary between the frontend and Application Crew.
+- Use Angular with PrimeNG for the frontend.
 - Use Support Agent as the product workflow coordinator.
 - Use Knowledge Base Agent as conditional parallel support when documentation lookup is needed.
 - Use Escalation Agent for low-confidence, high-risk, unresolved, or human-review cases.
 
 ## Constraints
 
-- No application stack, package manager, runtime, or deployment target has been selected.
+- Frontend stack is selected as Angular with PrimeNG.
+- Backend API framework, Application Crew runtime, storage model, and deployment target are still open.
 
 ## Acceptance Criteria
 
 - Bootstrap creates the AAMAD orchestration files, persona contracts, templates, checklist, and project context structure.
+- Frontend stack decision is documented as Angular with PrimeNG.
 - Step 1 defines product-level agents with responsibilities, inputs, outputs, and routing rules.
 - Step 2 defines product tasks with owners, inputs, outputs, and completion criteria.
 - Step 3 defines Crew with Sequential + Hierarchical orchestration, including coordinator, parallel support, and escalation intervention roles.
@@ -33,10 +37,9 @@
 
 ## Open Questions
 
-- Which application stack should be used when Build begins?
+- Which backend API framework should be used when Build begins?
+- Which Application Crew runtime should be used when Build begins?
 - What deployment target, if any, should the example assume?
-- What frontend framework should be used?
-- What backend API framework should be used?
 - Which customer channel should be modeled first?
 - What knowledge base source should be assumed?
 - What escalation triggers should be mandatory?

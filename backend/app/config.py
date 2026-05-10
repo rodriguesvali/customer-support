@@ -2,16 +2,21 @@ from functools import lru_cache
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
 from pydantic import Field
 from pydantic import BaseModel
+
+DEFAULT_CREW_MODEL = "gemini/gemini-3.1-pro-preview"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(PROJECT_ROOT / ".env")
 
 
 class Settings(BaseModel):
     """Runtime settings for the CustomerSupport backend."""
 
     crew_model: str | None = Field(
-        default=None,
-        description="Optional CrewAI model reference, for example a LiteLLM-compatible model name.",
+        default=DEFAULT_CREW_MODEL,
+        description="CrewAI/LiteLLM model reference used by the application crew.",
     )
     crew_temperature: float = 0.2
     crew_verbose: bool = False
@@ -26,7 +31,7 @@ class Settings(BaseModel):
 @lru_cache
 def get_settings() -> Settings:
     return Settings(
-        crew_model=os.getenv("CUSTOMER_SUPPORT_CREW_MODEL") or None,
+        crew_model=os.getenv("CUSTOMER_SUPPORT_CREW_MODEL") or DEFAULT_CREW_MODEL,
         crew_temperature=float(os.getenv("CUSTOMER_SUPPORT_CREW_TEMPERATURE", "0.2")),
         crew_verbose=os.getenv("CUSTOMER_SUPPORT_CREW_VERBOSE", "false").lower() == "true",
         crew_max_iter=int(os.getenv("CUSTOMER_SUPPORT_CREW_MAX_ITER", "5")),

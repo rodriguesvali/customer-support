@@ -34,6 +34,7 @@
 - Added an MVP local Markdown corpus under `backend/app/knowledge_base/`.
 - Added deterministic unit tests for crew construction, crew input mapping, and Markdown search.
 - Documented runtime environment variables in `backend/README.md`.
+- Set the default Application Crew model to Gemini 3.1 Pro Preview through the LiteLLM model reference `gemini/gemini-3.1-pro-preview`.
 
 ## Verification
 
@@ -53,7 +54,7 @@
 - Use synchronous request-response for the MVP.
 - Keep Application Crew invocation behind the FastAPI boundary.
 - Use a custom Support Agent manager for CrewAI hierarchical orchestration. CrewAI does not allow the custom manager agent to also appear in the worker `agents` list, so the worker list contains Knowledge Base Agent and Escalation Agent while Support Agent manages the crew and owns support tasks.
-- Make `CUSTOMER_SUPPORT_CREW_MODEL` optional at construction time so deterministic tests can build the crew without calling a model provider. Runtime crew execution still requires a configured provider/model environment.
+- Use Gemini 3.1 Pro Preview as the default Application Crew model while keeping `CUSTOMER_SUPPORT_CREW_MODEL` available as an environment override.
 - Keep the Markdown knowledge tool intentionally local and source-limited for MVP groundedness.
 
 ## Handoff Notes
@@ -75,5 +76,5 @@
 - Alembic has not been initialized yet.
 - Escalation confidence thresholds are still open.
 - `POST /api/messages` invokes the crew but does not yet persist conversation state.
-- Crew kickoff requires runtime model/provider credentials; tests intentionally avoid LLM calls.
+- Crew kickoff requires runtime Gemini/API provider credentials; tests intentionally avoid LLM calls.
 - Crew result parsing accepts structured JSON when returned and falls back to raw text otherwise; stricter guardrails should be added during API hardening.

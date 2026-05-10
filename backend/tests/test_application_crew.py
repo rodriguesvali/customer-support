@@ -4,15 +4,20 @@ from tempfile import TemporaryDirectory
 
 from crewai import Process
 
-from app.config import Settings
+from app.config import DEFAULT_CREW_MODEL, Settings
 from app.crew.orchestration import CustomerSupportCrew
 from app.crew.schemas import CrewInput
 from app.crew.tools import MarkdownKnowledgeBaseSearchTool
 
 
 class ApplicationCrewTests(unittest.TestCase):
-    def test_builds_hierarchical_crew_with_expected_agents_and_tasks(self) -> None:
+    def test_settings_default_to_gemini_preview_model(self) -> None:
         settings = Settings(knowledge_base_path=Path("backend/app/knowledge_base"))
+
+        self.assertEqual(settings.crew_model, DEFAULT_CREW_MODEL)
+
+    def test_builds_hierarchical_crew_with_expected_agents_and_tasks(self) -> None:
+        settings = Settings(crew_model=None, knowledge_base_path=Path("backend/app/knowledge_base"))
         crew = CustomerSupportCrew.from_settings(settings).build()
 
         self.assertEqual(crew.process, Process.hierarchical)

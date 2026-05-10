@@ -81,10 +81,6 @@ export class App {
     return this.toTitleCase(priority);
   });
 
-  protected readonly canSend = computed(() => {
-    return this.draft.trim().length > 0 && !this.isSending();
-  });
-
   protected readonly routeSteps = computed(() => {
     const status = this.latestStatus();
     return [
@@ -134,6 +130,10 @@ export class App {
           this.isSending.set(false);
         }
       });
+  }
+
+  protected canSend(): boolean {
+    return this.draft.trim().length > 0 && !this.isSending();
   }
 
   protected resetConversation(): void {

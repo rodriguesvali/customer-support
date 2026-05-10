@@ -7,7 +7,10 @@ from app.crew.tools import MarkdownKnowledgeBaseSearchTool
 def _llm(settings: Settings) -> LLM | None:
     if not settings.crew_model:
         return None
-    return LLM(model=settings.crew_model, temperature=settings.crew_temperature)
+    return LLM(
+        model=settings.crew_model,
+        temperature=settings.crew_temperature,
+    )
 
 
 def build_support_agent(settings: Settings) -> Agent:

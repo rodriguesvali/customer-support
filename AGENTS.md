@@ -44,6 +44,7 @@ Use AAMAD (AI-Assisted Multi-Agent Application Development) as the project opera
 ### Execution Rules
 
 - Preserve existing repo conventions over generic AAMAD defaults.
+- Write all project artifacts, prompts, handoffs, and documentation in en-US unless the user explicitly requests another locale.
 - Work in small modules with explicit acceptance criteria.
 - Write or update the relevant artifact after each phase.
 - Ask for human approval before major scope changes, destructive actions, dependency changes, or deployment.

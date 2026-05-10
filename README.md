@@ -2,6 +2,8 @@
 
 CustomerSupport is an example project configured for AAMAD: AI-Assisted Multi-Agent Application Development, adapted for Codex.
 
+All generated project artifacts are maintained in en-US unless a later project decision changes the locale.
+
 ## Structure
 
 - `AGENTS.md`: repository instructions and Codex-native AAMAD operating rules.

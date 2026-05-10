@@ -23,6 +23,7 @@
 
 ## Artifact Rules
 
+- Write all AAMAD artifacts, prompts, handoffs, and documentation in en-US unless the user explicitly requests another locale.
 - Keep artifacts concise and actionable.
 - Each artifact should include Sources, Assumptions, Open Questions, Verification, and Handoff Notes when relevant.
 - Record known gaps rather than hiding incomplete work.

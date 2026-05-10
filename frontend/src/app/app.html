@@ -1,0 +1,163 @@
+<main class="support-shell">
+  <section class="workspace" aria-label="Customer support conversation">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Application Crew</p>
+        <h1>CustomerSupport</h1>
+      </div>
+
+      <div class="crew-state">
+        <p-tag [value]="latestStatusLabel()" [severity]="statusSeverity(latestStatus())" />
+        <span class="conversation-id" [title]="conversationId() || 'Conversation will start after first message'">
+          {{ conversationId() || 'New conversation' }}
+        </span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="conversation-panel" aria-label="Message history">
+        <div class="conversation-scroll">
+          @for (message of messages(); track message.id) {
+            <article class="message-row" [class.from-user]="message.sender === 'customer'">
+              <div class="avatar" [attr.aria-label]="message.sender === 'customer' ? 'Customer message' : 'Crew response'">
+                <i [class]="message.sender === 'customer' ? 'pi pi-user' : 'pi pi-sparkles'"></i>
+              </div>
+
+              <div class="message-bubble">
+                <div class="message-meta">
+                  <span>{{ message.sender === 'customer' ? 'Customer' : 'Support Crew' }}</span>
+                  @if (message.status) {
+                    <p-tag [value]="statusLabel(message.status)" [severity]="statusSeverity(message.status)" />
+                  }
+                </div>
+
+                <p>{{ message.text }}</p>
+
+                @if (message.sources?.length) {
+                  <div class="source-list" aria-label="Knowledge sources">
+                    @for (source of message.sources; track source.reference) {
+                      <span class="source-pill">
+                        <i class="pi pi-book"></i>
+                        {{ source.title }}
+                        <small>{{ source.reference }}</small>
+                      </span>
+                    }
+                  </div>
+                }
+
+                @if (message.escalation?.required) {
+                  <div class="escalation-note">
+                    <i class="pi pi-exclamation-triangle"></i>
+                    <div>
+                      <strong>Human review required</strong>
+                      <span>{{ message.escalation?.reason || 'The crew routed this case for review.' }}</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </article>
+          }
+
+          @if (isSending()) {
+            <article class="message-row pending">
+              <div class="avatar" aria-label="Crew processing">
+                <i class="pi pi-sparkles"></i>
+              </div>
+              <div class="message-bubble thinking">
+                <p-progress-spinner ariaLabel="Processing message" strokeWidth="5" />
+                <span>The crew is analyzing, checking sources, and routing the case.</span>
+              </div>
+            </article>
+          }
+        </div>
+
+        <form class="composer" (ngSubmit)="sendMessage()">
+          <label for="message">Customer message</label>
+          <textarea
+            id="message"
+            pTextarea
+            autoResize="true"
+            rows="3"
+            name="message"
+            [(ngModel)]="draft"
+            [disabled]="isSending()"
+            (keydown)="handleComposerKeydown($event)"
+            placeholder="Describe the customer issue..."
+          ></textarea>
+
+          <div class="composer-actions">
+            <button
+              pButton
+              type="button"
+              icon="pi pi-refresh"
+              severity="secondary"
+              [outlined]="true"
+              [disabled]="isSending()"
+              pTooltip="Reset conversation"
+              tooltipPosition="top"
+              (click)="resetConversation()"
+            ></button>
+
+            <button
+              pButton
+              type="submit"
+              icon="pi pi-send"
+              label="Send"
+              [loading]="isSending()"
+              [disabled]="!canSend()"
+            ></button>
+          </div>
+        </form>
+
+        @if (errorMessage()) {
+          <p-message severity="error" [text]="errorMessage() || ''" />
+        }
+      </section>
+
+      <aside class="details-panel" aria-label="Conversation details">
+        <section class="detail-section">
+          <h2>Crew Route</h2>
+          <ol class="route-list">
+            @for (step of routeSteps(); track step.label) {
+              <li [class.active]="step.active">
+                <i [class]="step.icon"></i>
+                <span>{{ step.label }}</span>
+              </li>
+            }
+          </ol>
+        </section>
+
+        <section class="detail-section">
+          <h2>Latest Result</h2>
+          <dl class="result-grid">
+            <div>
+              <dt>Status</dt>
+              <dd>{{ latestStatusLabel() }}</dd>
+            </div>
+            <div>
+              <dt>Confidence</dt>
+              <dd>{{ latestConfidenceLabel() }}</dd>
+            </div>
+            <div>
+              <dt>Priority</dt>
+              <dd>{{ latestPriorityLabel() }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="detail-section">
+          <h2>Customer Context</h2>
+          <label for="customer-id">Customer ID</label>
+          <input
+            id="customer-id"
+            pInputText
+            type="text"
+            [(ngModel)]="customerId"
+            placeholder="Optional"
+            [disabled]="isSending()"
+          />
+        </section>
+      </aside>
+    </div>
+  </section>
+</main>
